@@ -230,3 +230,15 @@ function mathDetails(p) {
     "Twice per second a 160 × 90 source frame is sampled before EQ. Y′ ≈ (54R′ + 183G′ + 19B′)/256, rounded to an 8-bit code. μ = ΣY′/N and σ = √(ΣY′²/N − μ²). The two percentages count samples at codes 0 and 255. These include black borders and cannot establish sensor clipping.",
   ];
 }
+
+// The observational examples are illustrative. Sources describe the underlying
+// display transforms, not a calibration of the video or of these settings.
+const stretchNotes = {
+  linear: ["Use a galaxy core as a reference. Equal steps in the selected input interval stay equally spaced. Faint arms may barely register.", "Set black and white first. Use Linear as the baseline for other stretches.", "LinearStretch"],
+  gamma: ["A power stretch can lift a faint nebula above a dark background. It also lifts sky noise.", "Try γ = 2 for a square-root stretch. Astropy’s exponent is 1/γ.", "PowerStretch"],
+  square: ["This YtEq shortcut applies the power law twice. A faint halo brightens rapidly for γ > 1, but noise can dominate.", "Try γ = 1.41 for nearly the same result as ordinary γ = 2. Astropy’s exponent is 1/γ².", "PowerStretch"],
+  log: ["A bright nucleus can overwhelm faint spiral arms. Log compresses the bright end to give dim structure more display range.", "Start at k = 10. Reduce k if the sky background looks too bright.", "LogStretch"],
+  hybrid: ["This YtEq combination lets you compress a bright core with Log, then adjust midtones with Gamma.", "Start at γ = 1. Set k for the core, then lower γ slightly if the sky looks washed out.", "LogStretch", "PowerStretch"],
+  asinh: ["Asinh is nearly linear near black and logarithmic higher up. It can show faint spiral arms and a bright nucleus together.", "Try k = 10. The transition is near x = 0.1. Unlike Lupton RGB, YtEq stretches channels independently, so hues can shift.", "AsinhStretch"],
+  sigmoid: ["For a lunar scene, put the steepest part of the curve near the gray level of a crater floor. This trades contrast at the extremes for contrast near that level.", "Start at m = 0.5 and k = 10. This is a YtEq display option. The linked overview explains the general stretch principle.", "overview"],
+};

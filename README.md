@@ -1,6 +1,6 @@
 # YtEq — YouTube Video Equalizer
 
-**Active development · v1.1.2**  
+**Active development · v1.1.3**  
 A local picture adjustment panel for desktop YouTube in Brave. Explore seven transfer functions inspired by astronomical imaging, compare the result with the original and save your favorite settings. YouTube layout changes, browser updates and GPU differences may affect results.
 
 ## Install
@@ -26,7 +26,27 @@ Select **Asinh** under **Stretch**. Increase *k* to lift dim structure while com
 | Stats | Toggle a floating source statistics window that can stay open when EQ closes |
 | Histogram | Show sampled source luma on a square-root count scale |
 
-## Transfer functions
+## Why this stretch?
+
+Choose **Stretch → Asinh** and open **Why this stretch?** directly below the selector. Leave the note open and switch curves. Each note pairs an observing example with a starting adjustment and direct references. **Math details** gives the derivative, local gain table and processing order.
+
+### Astronomical basis
+
+In an image of a galaxy, a linear display that preserves structure in the bright nucleus can leave the outer arms barely visible. An intensity transfer function redistributes display contrast. For a small signal change, the local gain is the slope of the curve. The same gain acts on local noise. A stretch cannot manufacture signal-to-noise ratio.
+
+Astropy separates the choice of display interval from the stretch applied within it. YtEq uses the black and white points for that interval, then stretches each encoded sRGB component independently. The astronomical examples describe display choices. The video has already been rendered and may have been compressed.
+
+| Astronomical display goal | YtEq mapping and reference |
+| --- | --- |
+| Establish a baseline | [Linear](https://docs.astropy.org/en/stable/api/astropy.visualization.LinearStretch.html) preserves equal increments within the interval. |
+| Lift faint nebulosity | [Power](https://docs.astropy.org/en/stable/api/astropy.visualization.PowerStretch.html) with exponent 1/γ. Gamma² is a YtEq shortcut for exponent 1/γ². |
+| Compress a bright core | [Log](https://docs.astropy.org/en/stable/api/astropy.visualization.LogStretch.html) uses Astropy parameter a = k. Log + gamma is a YtEq composition. |
+| Retain a nearly linear response at low intensity | [Asinh](https://docs.astropy.org/en/stable/api/astropy.visualization.AsinhStretch.html) uses a = 1/k. For k = 10 the transition is near x = 0.1. |
+| Emphasize a narrow range of lunar tones | YtEq’s normalized logistic curve has maximum slope at m. This is an illustrative application of the general [interval and stretch framework](https://docs.astropy.org/en/stable/visualization/normalization.html). |
+
+**Color matters.** Robert Lupton et al., [“Preparing Red-Green-Blue Images from CCD Data,”](https://doi.org/10.1086/382245) *Publications of the Astronomical Society of the Pacific* 116 (2004), 133–137, describe a shared intensity mapping for astronomical color images. In simplified form, the common factor f(I)/I applied to all three channels preserves their ratios before clipping. YtEq instead applies f to each channel separately. For instance, square-root stretching a red-to-green ratio of 4 gives a ratio of 2. See also [Astropy’s Lupton RGB implementation](https://docs.astropy.org/en/stable/api/astropy.visualization.make_lupton_rgb.html).
+
+## Intensity transfer functions
 
 Each normalized sRGB channel passes through the black and white point adjustment first. The plot shows the selected stretch after that step and before channel gain, sharpening and color controls. The dashed diagonal is the identity. Input and output are display code values. This extension does not calibrate images or recover data lost to clipping or compression.
 

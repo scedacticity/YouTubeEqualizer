@@ -37,3 +37,11 @@ h[0] = h[255] = 1;
 assert.match(summary(h), /σ 127.5/);
 assert.match(summary(h), /Median 127.5/);
 console.log("YtEq passed 315 curve configurations, 28 derivative checks and histogram tests.");
+const notes = vm.runInNewContext(source + "\nstretchNotes");
+for (const key of curves.keys()) {
+  const [why, example, ...refs] = notes[key];
+  assert.ok(why && example && refs.length > 0);
+}
+assert.ok(Math.abs(curve(clean({mode:"asinh",strength:100}))(0.1) -
+  Math.asinh(1)/Math.asinh(10)) < 1e-12);
+console.log("All seven astronomy notes and the asinh example passed.");

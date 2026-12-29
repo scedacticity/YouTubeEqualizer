@@ -79,6 +79,12 @@ aside button{padding:1px 6px}#numbers{white-space:pre;font:13px/1.5 ui-monospace
 #proof{font:14px/1.48 system-ui;color:#f5f8fa;background:#101922;padding:0 9px;border-radius:9px;max-height:39vh;overflow:auto}
 #proof p{margin:7px 0 12px;white-space:pre-line;overflow-wrap:anywhere}
 #proof b{color:#ffcd8a}#proof pre{font:13px/1.6 ui-monospace,monospace;color:#a0efda;margin:7px 0;overflow:auto}
+#astro{background:#101922;color:#f2f7fc;border-radius:8px;padding:0 9px;font:14px/1.42 system-ui}
+#astro summary{border:0;color:#92efdc}
+#astro p{margin:3px 0 8px}
+#astro a{display:inline-block;color:#b7dcff;padding:3px 6px 7px 0;text-decoration:underline;text-underline-offset:3px}
+#astro a:focus-visible{outline:2px solid #ffbf69}
+#astroHead{font-weight:600}
 </style>
 <button id="dial" title="Video equalizer (E)">☼ YtEq</button>
 <section hidden aria-label="Video equalizer">
@@ -86,6 +92,8 @@ aside button{padding:1px 6px}#numbers{white-space:pre;font:13px/1.5 ui-monospace
 <div class="row"><select id="preset" aria-label="Picture presets"></select><button id="save">Save as</button><button id="remove" hidden>Delete</button></div>
 <div class="row" id="form" hidden><input type="text" id="name" placeholder="Preset name" maxlength="32"><button id="store">Save</button><button id="cancel">Cancel</button></div>
 <div class="row" style="margin-top:9px"><strong>Stretch</strong><select id="mode" aria-label="Transfer function"></select></div>
+<details id="astro"><summary>Why this stretch?</summary>
+<p id="astroHead"></p><p id="astroText"></p><p id="astroTry"></p><nav aria-label="Astronomy references"></nav></details>
 <div id="math" tabindex="0" aria-describedby="tip">
 <svg id="graph" viewBox="0 0 286 146" role="img" aria-label="Normalized transfer curve. Dashed line is identity.">
 <path stroke="#344653" fill="none" d="M36 12H274V120H36Z M36 39H274 M36 66H274 M36 93H274 M95.5 12V120 M155 12V120 M214.5 12V120"/>
@@ -161,7 +169,32 @@ ${rangeHTML}</details>
     box.scrollTop = top;
   }
   $("#theory").ontoggle = proof;
+  let lastMode;
+  function astronomy() {
+    if (lastMode === p.mode) return;
+    lastMode = p.mode;
+    const [why, example, ...sources] = stretchNotes[p.mode];
+    $("#astroHead").textContent = curves.get(p.mode)[0] + " · Astronomy";
+    $("#astroText").textContent = why;
+    $("#astroTry").textContent = example;
+    const nav = $("#astro nav");
+    nav.replaceChildren();
+    function link(name, url) {
+      const a = document.createElement("a");
+      a.textContent = name + " ↗";
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      nav.append(a);
+    }
+    for (const ref of sources) {
+      if (ref === "overview") link("Astropy · Image stretching", "https://docs.astropy.org/en/stable/visualization/normalization.html");
+      else link("Astropy · " + ref, "https://docs.astropy.org/en/stable/api/astropy.visualization." + ref + ".html");
+    }
+    if (p.mode === "asinh") link("Lupton et al. (2004)", "https://doi.org/10.1086/382245");
+  }
   function chart() {
+    astronomy();
     proof();
     const f = curve(p);
     $("#mode").value = p.mode;
