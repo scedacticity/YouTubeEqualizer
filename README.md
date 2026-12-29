@@ -1,6 +1,6 @@
-# YouTube Video Equalizer
+# YtEq — YouTube Video Equalizer
 
-**Active development · v1.1.1**  
+**Active development · v1.1.2**  
 A local picture adjustment panel for desktop YouTube in Brave. Explore seven transfer functions inspired by astronomical imaging, compare the result with the original and save your favorite settings. YouTube layout changes, browser updates and GPU differences may affect results.
 
 ## Install
@@ -8,7 +8,7 @@ A local picture adjustment panel for desktop YouTube in Brave. Explore seven tra
 1. Download the [main branch ZIP](https://github.com/scedacticity/YouTubeEqualizer/archive/refs/heads/main.zip) and extract it to a permanent folder.
 2. Open `brave://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the extracted directory containing `manifest.json`.
-4. Reload YouTube, open a video and press **E** or click **☼ EQ**.
+4. Reload YouTube, open a video and press **E** or click **☼ YtEq**.
 
 To update, replace the source files in that same directory, reload the extension in Brave and refresh YouTube. No build step or external service is required.
 
