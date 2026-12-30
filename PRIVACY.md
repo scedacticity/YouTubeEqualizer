@@ -1,6 +1,6 @@
 # Privacy policy for YtVEq and YtAEq
 
-30 December 2026 · David Knapp · [Project page](https://github.com/scedacticity/YouTubeEqualizer)
+30 December 2026 · scedacity · [Project page](https://github.com/scedacticity/YouTubeEqualizer)
 
 These independent browser extensions adjust video or audio on www.youtube.com. All processing runs in your browser. Neither extension sends your media, viewing activity or settings to the developer or any third party. Neither contains advertising, analytics, tracking or remote executable code.
 
