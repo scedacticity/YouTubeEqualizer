@@ -13,6 +13,10 @@ Try **Gamma** at 1.4. If the face is still hard to distinguish, compare **GammaÂ
 
 Preferences vary. Fullerton and Peli [studied viewer preferences for enhanced television video](https://doi.org/10.1889/1.2896328) in people with visual impairments. Their study examined a different enhancement system. YtEq's curves are adjustable viewing aids with no clinical validation.
 
+## Related project
+
+[Thermal Desk](https://github.com/scedacticity/ThermalDesk-Demo) Â· **Active development**. In the [interactive demo](https://scedacticity.github.io/ThermalDesk-Demo/), freeze the hot mug and switch between Linear and Log to see how display contrast changes while the measured mean stays fixed.
+
 ## Install
 
 1. Download the [main branch ZIP](https://github.com/scedacticity/YouTubeEqualizer/archive/refs/heads/main.zip) and extract it to a permanent folder.
