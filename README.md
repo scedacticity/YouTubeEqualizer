@@ -1,21 +1,31 @@
-# YtEq — YouTube Video Equalizer
+# YouTube Accessibility Suite
 
-**Active development · v1.1.3**  
+*Accessibility should never come at the expense of privacy.*
+
+Two independent extensions for desktop YouTube in Brave, each designed around a different need.
+
+| Tool | What it does | Availability |
+| --- | --- | --- |
+| **YtVEq** · YouTube Video Equalizer | Adjust brightness, contrast and color to make details easier to see. | [Install video controls](#install) · Active development |
+| **YtAEq** · YouTube Audio Equalizer | Adjust five frequency bands or try the Speech preset to bring voices forward. | Local prototype · No public download yet |
+
+**Committed to privacy and the open-source ethos.** Our extensions process media locally. We build them without advertising, tracking, telemetry, subscriptions or paywalls. The video source is available here for inspection and improvement.
+
+## YtVEq · Video controls
+
+The current public download (v1.1.3) still displays the original name **YtEq**. YtVEq is the new name for the same project.
+
 A local picture adjustment panel for desktop YouTube in Brave. Explore seven transfer functions inspired by astronomical imaging, compare the result with the original and save your favorite settings. YouTube layout changes, browser updates and GPU differences may affect results.
 
-<img src="docs/panel.webp" width="334" alt="YtEq control panel showing the Asinh curve at k = 10. Input 0.500 maps to output 0.771.">
+<img src="docs/panel.webp" width="334" alt="YtEq 1.1.3 control panel showing the Asinh curve at k = 10. Input 0.500 maps to output 0.771.">
 
 ## Why offer more than brightness?
 
-YtEq includes unusual gamma settings for **people with low vision or reduced contrast sensitivity**. A face in shadow and a sunlit window can share a frame. Raising brightness can push the window to white before the face becomes easy to see. A stretch lets the viewer redistribute contrast across the available display range.
+YtVEq includes unusual gamma settings for **people with low vision or reduced contrast sensitivity**. A face in shadow and a sunlit window can share a frame. Raising brightness can push the window to white before the face becomes easy to see. A stretch lets the viewer redistribute contrast across the available display range.
 
 Try **Gamma** at 1.4. If the face is still hard to distinguish, compare **Gamma²** at the same setting. A shadow value of 0.10 maps to about 0.19 with Gamma and 0.31 with Gamma². Both keep white at 1.0. For finer control, ordinary Gamma at 1.96 gives the same result as Gamma² at 1.4. If the picture looks washed out, reduce gamma or try **Asinh**. Press **B** to compare and save whichever setting is comfortable.
 
-Preferences vary. Fullerton and Peli [studied viewer preferences for enhanced television video](https://doi.org/10.1889/1.2896328) in people with visual impairments. Their study examined a different enhancement system. YtEq's curves are adjustable viewing aids with no clinical validation.
-
-## Related project
-
-[Thermal Desk](https://github.com/scedacticity/ThermalDesk-Demo) · **Active development**. In the [interactive demo](https://scedacticity.github.io/ThermalDesk-Demo/), freeze the hot mug and switch between Linear and Log to see how display contrast changes while the measured mean stays fixed.
+Preferences vary. Fullerton and Peli [studied viewer preferences for enhanced television video](https://doi.org/10.1889/1.2896328) in people with visual impairments. Their study examined a different enhancement system. YtVEq's curves are adjustable viewing aids with no clinical validation.
 
 ## Install
 
@@ -48,17 +58,17 @@ Choose **Stretch → Asinh** and open **Why this stretch?** directly below the s
 
 In an image of a galaxy, a linear display that preserves structure in the bright nucleus can leave the outer arms barely visible. An intensity transfer function redistributes display contrast. For a small signal change, the local gain is the slope of the curve. The same gain acts on local noise. A stretch cannot manufacture signal-to-noise ratio.
 
-Astropy separates the choice of display interval from the stretch applied within it. YtEq uses the black and white points for that interval, then stretches each encoded sRGB component independently. The astronomical examples describe display choices. The video has already been rendered and may have been compressed.
+Astropy separates the choice of display interval from the stretch applied within it. YtVEq uses the black and white points for that interval, then stretches each encoded sRGB component independently. The astronomical examples describe display choices. The video has already been rendered and may have been compressed.
 
-| Astronomical display goal | YtEq mapping and reference |
+| Astronomical display goal | YtVEq mapping and reference |
 | --- | --- |
 | Establish a baseline | [Linear](https://docs.astropy.org/en/stable/api/astropy.visualization.LinearStretch.html) preserves equal increments within the interval. |
-| Lift faint nebulosity | [Power](https://docs.astropy.org/en/stable/api/astropy.visualization.PowerStretch.html) with exponent 1/γ. Gamma² is a YtEq shortcut for exponent 1/γ². |
-| Compress a bright core | [Log](https://docs.astropy.org/en/stable/api/astropy.visualization.LogStretch.html) uses Astropy parameter a = k. Log + gamma is a YtEq composition. |
+| Lift faint nebulosity | [Power](https://docs.astropy.org/en/stable/api/astropy.visualization.PowerStretch.html) with exponent 1/γ. Gamma² is a YtVEq shortcut for exponent 1/γ². |
+| Compress a bright core | [Log](https://docs.astropy.org/en/stable/api/astropy.visualization.LogStretch.html) uses Astropy parameter a = k. Log + gamma is a YtVEq composition. |
 | Retain a nearly linear response at low intensity | [Asinh](https://docs.astropy.org/en/stable/api/astropy.visualization.AsinhStretch.html) uses a = 1/k. For k = 10 the transition is near x = 0.1. |
-| Emphasize a narrow range of lunar tones | YtEq’s normalized logistic curve has maximum slope at m. This is an illustrative application of the general [interval and stretch framework](https://docs.astropy.org/en/stable/visualization/normalization.html). |
+| Emphasize a narrow range of lunar tones | YtVEq’s normalized logistic curve has maximum slope at m. This is an illustrative application of the general [interval and stretch framework](https://docs.astropy.org/en/stable/visualization/normalization.html). |
 
-**Color matters.** Robert Lupton et al., [“Preparing Red-Green-Blue Images from CCD Data,”](https://doi.org/10.1086/382245) *Publications of the Astronomical Society of the Pacific* 116 (2004), 133–137, describe a shared intensity mapping for astronomical color images. In simplified form, the common factor f(I)/I applied to all three channels preserves their ratios before clipping. YtEq instead applies f to each channel separately. For instance, square-root stretching a red-to-green ratio of 4 gives a ratio of 2. See also [Astropy’s Lupton RGB implementation](https://docs.astropy.org/en/stable/api/astropy.visualization.make_lupton_rgb.html).
+**Color matters.** Robert Lupton et al., [“Preparing Red-Green-Blue Images from CCD Data,”](https://doi.org/10.1086/382245) *Publications of the Astronomical Society of the Pacific* 116 (2004), 133–137, describe a shared intensity mapping for astronomical color images. In simplified form, the common factor f(I)/I applied to all three channels preserves their ratios before clipping. YtVEq instead applies f to each channel separately. For instance, square-root stretching a red-to-green ratio of 4 gives a ratio of 2. See also [Astropy’s Lupton RGB implementation](https://docs.astropy.org/en/stable/api/astropy.visualization.make_lupton_rgb.html).
 
 ## Intensity transfer functions
 
