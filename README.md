@@ -81,7 +81,7 @@ Each normalized sRGB channel passes through the black and white point adjustment
 | Gamma² | $y=x^{1/γ²}$ |
 | Logarithmic | $L(x)=\ln(1+kx)/\ln(1+k)$ |
 | Log + gamma | $y=L(x)^{1/γ}$ |
-| Asinh | $y=\operatorname{asinh}(kx)/\operatorname{asinh}(k)$ |
+| Asinh | $y=\mathrm{asinh}(kx)/\mathrm{asinh}(k)$ |
 | Sigmoid | $y=(S(x)-S(0))/(S(1)-S(0))$, where $S(x)=1/(1+\exp(-k(x-m)))$ |
 
 ## Measurements and limitations
