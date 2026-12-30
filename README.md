@@ -3,6 +3,16 @@
 **Active development · v1.1.3**  
 A local picture adjustment panel for desktop YouTube in Brave. Explore seven transfer functions inspired by astronomical imaging, compare the result with the original and save your favorite settings. YouTube layout changes, browser updates and GPU differences may affect results.
 
+<img src="docs/panel.webp" width="334" alt="YtEq control panel showing the Asinh curve at k = 10. Input 0.500 maps to output 0.771.">
+
+## Why offer more than brightness?
+
+YtEq includes unusual gamma settings for **people with low vision or reduced contrast sensitivity**. A face in shadow and a sunlit window can share a frame. Raising brightness can push the window to white before the face becomes easy to see. A stretch lets the viewer redistribute contrast across the available display range.
+
+Try **Gamma** at 1.4. If the face is still hard to distinguish, compare **Gamma²** at the same setting. A shadow value of 0.10 maps to about 0.19 with Gamma and 0.31 with Gamma². Both keep white at 1.0. For finer control, ordinary Gamma at 1.96 gives the same result as Gamma² at 1.4. If the picture looks washed out, reduce gamma or try **Asinh**. Press **B** to compare and save whichever setting is comfortable.
+
+Preferences vary. Fullerton and Peli [studied viewer preferences for enhanced television video](https://doi.org/10.1889/1.2896328) in people with visual impairments. Their study examined a different enhancement system. YtEq's curves are adjustable viewing aids with no clinical validation.
+
 ## Install
 
 1. Download the [main branch ZIP](https://github.com/scedacticity/YouTubeEqualizer/archive/refs/heads/main.zip) and extract it to a permanent folder.
