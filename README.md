@@ -11,6 +11,10 @@ Two independent extensions for desktop YouTube in Brave, each designed around a 
 
 **Committed to privacy and the open-source ethos.** Our extensions process media locally. We build them without advertising, tracking, telemetry, subscriptions or paywalls. The video source is available here for inspection and improvement.
 
+[![Support scedacity on Ko-fi](tip.svg)](https://scedacticity.github.io/ThermalDesk-Demo/scedacity/support.html#tip)
+
+Contributions are optional. [All projects](https://scedacticity.github.io/ThermalDesk-Demo/scedacity/) · [Get help](https://scedacticity.github.io/ThermalDesk-Demo/scedacity/support.html) · [Privacy](https://scedacticity.github.io/ThermalDesk-Demo/scedacity/privacy.html) · [Terms](https://scedacticity.github.io/ThermalDesk-Demo/scedacity/terms.html)
+
 ## YtVEq · Video controls
 
 The current public download (v1.1.3) still displays the original name **YtEq**. YtVEq is the new name for the same project.
