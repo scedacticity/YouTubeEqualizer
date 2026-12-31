@@ -62,7 +62,9 @@ Choose **Stretch → Asinh** and open **Why this stretch?** directly below the s
 
 In an image of a galaxy, a linear display that preserves structure in the bright nucleus can leave the outer arms barely visible. An intensity transfer function redistributes display contrast. For a small signal change, the local gain is the slope of the curve. The same gain acts on local noise. A stretch cannot manufacture signal-to-noise ratio.
 
-Astropy separates the choice of display interval from the stretch applied within it. YtVEq uses the black and white points for that interval, then stretches each encoded sRGB component independently. The astronomical examples describe display choices. The video has already been rendered and may have been compressed.
+[Astropy](https://www.astropy.org/) is an open-source Python library for astronomy. Its [image visualization tools](https://docs.astropy.org/en/stable/visualization/normalization.html) separate two choices. The **display interval** sets which pixel values appear black and white. The **stretch** determines how the shades in between are distributed. For example, a logarithmic stretch gives faint spiral arms more contrast by compressing differences in the bright nucleus.
+
+YtVEq implements these ideas in JavaScript, so you don’t need Python or Astropy. The black and white points set the interval, and the selected curve stretches each encoded sRGB channel independently. Video frames have already been rendered and may also have been compressed.
 
 | Astronomical display goal | YtVEq mapping and reference |
 | --- | --- |
